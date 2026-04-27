@@ -1,0 +1,83 @@
+{% extends 'base/base.html' %}
+{% block title %}Home - GameVault{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section style="min-height:88vh; display:flex; align-items:center; position:relative; overflow:hidden;">
+    <!-- Background grid -->
+    <div style="position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;opacity:0.35;"></div>
+    <!-- Glow -->
+    <div style="position:absolute;top:30%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(232,66,58,0.12) 0%,transparent 70%);pointer-events:none;"></div>
+
+    <div class="container text-center" style="position:relative;z-index:2;">
+        <div class="section-label mb-3">Est. 2024 — Morocco's #1 Gaming Store</div>
+        <h1 style="font-size:clamp(3rem,8vw,6.5rem);line-height:1;letter-spacing:4px;font-family:'Rajdhani',sans-serif;font-weight:700;margin-bottom:1.5rem;">
+            LEVEL UP<br>
+            <span style="color:var(--accent);-webkit-text-stroke:1px var(--accent);text-stroke:1px var(--accent);">YOUR GAME</span>
+        </h1>
+        <p style="color:var(--text-secondary);font-size:1.05rem;max-width:480px;margin:0 auto 2.5rem;line-height:1.7;">
+            Discover the latest titles, accessories, and gear — all in one vault.
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'products_list' %}" class="btn btn-primary btn-lg">
+                <i class="fa-solid fa-gamepad me-2"></i>Browse Games
+            </a>
+            <a href="{% url 'products_list' %}" class="btn btn-dark btn-lg" style="border:1px solid var(--border-bright);">
+                View All Gear
+            </a>
+        </div>
+
+        <!-- STATS -->
+        <div class="d-flex justify-content-center gap-5 mt-5 flex-wrap">
+            <div>
+                <div style="font-family:'Rajdhani',sans-serif;font-size:2rem;font-weight:700;color:var(--accent);">500+</div>
+                <div style="font-size:0.7rem;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;">Titles</div>
+            </div>
+            <div style="width:1px;background:var(--border-bright);"></div>
+            <div>
+                <div style="font-family:'Rajdhani',sans-serif;font-size:2rem;font-weight:700;color:var(--accent);">24h</div>
+                <div style="font-size:0.7rem;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;">Delivery</div>
+            </div>
+            <div style="width:1px;background:var(--border-bright);"></div>
+            <div>
+                <div style="font-family:'Rajdhani',sans-serif;font-size:2rem;font-weight:700;color:var(--accent);">100%</div>
+                <div style="font-size:0.7rem;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;">Authentic</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+                <div style="width:44px;height:44px;background:var(--accent-glow);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;border:1px solid rgba(232,66,58,0.3);">
+                    <i class="fa-solid fa-truck-fast" style="color:var(--accent);"></i>
+                </div>
+                <h4 style="font-size:1rem;margin-bottom:0.5rem;">Fast Delivery</h4>
+                <p style="color:var(--text-secondary);font-size:0.85rem;margin:0;line-height:1.6;">Orders dispatched within 24 hours across Morocco.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+                <div style="width:44px;height:44px;background:var(--accent-glow);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;border:1px solid rgba(232,66,58,0.3);">
+                    <i class="fa-solid fa-shield-halved" style="color:var(--accent);"></i>
+                </div>
+                <h4 style="font-size:1rem;margin-bottom:0.5rem;">100% Authentic</h4>
+                <p style="color:var(--text-secondary);font-size:0.85rem;margin:0;line-height:1.6;">All products are genuine and officially licensed.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.8rem;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+                <div style="width:44px;height:44px;background:var(--accent-glow);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;border:1px solid rgba(232,66,58,0.3);">
+                    <i class="fa-solid fa-headset" style="color:var(--accent);"></i>
+                </div>
+                <h4 style="font-size:1rem;margin-bottom:0.5rem;">Gamer Support</h4>
+                <p style="color:var(--text-secondary);font-size:0.85rem;margin:0;line-height:1.6;">Expert team ready to help with any question.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,351 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GameVault{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #07080d;
+            --bg-surface: #0e1018;
+            --bg-card: #12141e;
+            --bg-elevated: #181b28;
+            --accent: #e8423a;
+            --accent-dim: #c0342d;
+            --accent-glow: rgba(232, 66, 58, 0.25);
+            --purple: #8b5cf6;
+            --text-primary: #f0f0f0;
+            --text-secondary: #8a8fa8;
+            --text-muted: #4a4f66;
+            --border: #1e2132;
+            --border-bright: #2a2d42;
+        }
+        * { box-sizing: border-box; }
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse 60% 40% at 5% 15%, rgba(139,92,246,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 50% at 95% 85%, rgba(232,66,58,0.06) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body > * { position: relative; z-index: 1; }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(8,9,16,0.95) !important;
+            border-bottom: 1px solid var(--border-bright);
+            backdrop-filter: blur(20px);
+            padding: 0.8rem 0;
+        }
+        .navbar-brand {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1.55rem;
+            letter-spacing: 3px;
+            color: var(--text-primary) !important;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .brand-icon {
+            width: 34px; height: 34px;
+            background: var(--accent);
+            border-radius: 7px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.82rem;
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+        .brand-accent { color: var(--accent); }
+        .nav-link {
+            color: var(--text-secondary) !important;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.5rem 1rem !important;
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%; right: 50%;
+            height: 2px;
+            background: var(--accent);
+            transition: left 0.2s, right 0.2s;
+        }
+        .nav-link:hover { color: var(--text-primary) !important; }
+        .nav-link:hover::after { left: 1rem; right: 1rem; }
+        .nav-username {
+            color: var(--accent) !important;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .nav-cart {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-bright);
+            border-radius: 8px;
+            padding: 0.38rem 1rem !important;
+            color: var(--text-primary) !important;
+            font-size: 0.78rem;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+        }
+        .nav-cart:hover {
+            border-color: var(--accent);
+            color: var(--accent) !important;
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+        .nav-cart::after { display: none; }
+
+        /* BUTTONS */
+        .btn-primary {
+            background: var(--accent);
+            border: none;
+            border-radius: 7px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            font-size: 0.88rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 0.55rem 1.5rem;
+            transition: all 0.2s;
+        }
+        .btn-primary:hover, .btn-primary:focus {
+            background: var(--accent-dim);
+            box-shadow: 0 0 20px var(--accent-glow);
+            transform: translateY(-1px);
+        }
+        .btn-dark {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-bright);
+            border-radius: 7px;
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            transition: all 0.2s;
+        }
+        .btn-dark:hover {
+            background: var(--bg-card);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .btn-danger { background: var(--accent); border: none; border-radius: 7px; }
+        .btn-danger:hover { background: var(--accent-dim); }
+        .btn-outline-light, .btn-outline-secondary {
+            border-color: var(--border-bright);
+            color: var(--text-secondary);
+            border-radius: 7px;
+            font-size: 0.78rem;
+            transition: all 0.2s;
+        }
+        .btn-outline-light:hover {
+            background: var(--bg-elevated);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+        .btn-link { color: var(--accent) !important; text-decoration: none; }
+        .btn-link:hover { color: var(--accent-dim) !important; }
+
+        /* CARDS */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.6), 0 0 0 1px var(--accent);
+            border-color: var(--accent);
+        }
+        .card-img-top {
+            object-fit: cover;
+            height: 190px;
+            filter: brightness(0.88);
+            transition: filter 0.3s, transform 0.3s;
+        }
+        .card:hover .card-img-top {
+            filter: brightness(1.05);
+            transform: scale(1.03);
+        }
+        .card-body { padding: 1rem; }
+        .card-title { font-family: 'Rajdhani', sans-serif; font-weight: 600; }
+
+        /* LIST GROUP */
+        .list-group-item {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--border);
+            padding: 0.9rem 1.2rem;
+        }
+
+        /* FORMS */
+        .form-control, .form-select {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-bright);
+            color: var(--text-primary);
+            border-radius: 8px;
+            font-size: 0.88rem;
+            padding: 0.6rem 0.9rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .form-control:focus, .form-select:focus {
+            background: var(--bg-elevated);
+            border-color: var(--accent);
+            color: var(--text-primary);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+        .form-control::placeholder { color: var(--text-muted); }
+        label, .form-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        /* ALERTS */
+        .alert-info {
+            background: rgba(139,92,246,0.1);
+            border: 1px solid rgba(139,92,246,0.3);
+            color: #c4b5fd;
+            border-radius: 10px;
+        }
+        .alert-danger {
+            background: rgba(232,66,58,0.1);
+            border: 1px solid rgba(232,66,58,0.35);
+            color: #fca5a5;
+            border-radius: 10px;
+        }
+        .alert-success {
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.3);
+            color: #6ee7b7;
+            border-radius: 10px;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4 {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .text-muted { color: var(--text-secondary) !important; }
+
+        /* SECTION LABEL */
+        .section-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+        }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            margin-top: 5rem;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg-deep); }
+        ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        /* PAGE FADE IN */
+        .page-wrapper { animation: fadein 0.35s ease; }
+        @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+                Game<span class="brand-accent">Vault</span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" style="color:var(--text-secondary);">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarMain">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'products_list' %}">Games & Gear</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                </ul>
+                <ul class="navbar-nav gap-2 align-items-center">
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <span class="nav-link nav-username"><i class="fa-regular fa-user me-1"></i>{{ user.username }}</span>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Logout</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link nav-cart" href="{% url 'cart_detail' %}">
+                            <i class="fa-solid fa-cart-shopping me-1"></i> Cart
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="page-wrapper">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <div class="container text-center">
+            <span style="font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:2px;color:var(--text-secondary);">
+                GAME<span style="color:var(--accent);">VAULT</span>
+            </span>
+            <span style="margin:0 10px;color:var(--border-bright);">—</span>
+            Your one-stop gaming store
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

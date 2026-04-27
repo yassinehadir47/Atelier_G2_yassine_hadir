@@ -1,0 +1,23 @@
+{% extends 'base/base.html' %}
+{% block title %}Remove Item — GameVault{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width:500px;">
+    <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;">
+        <div style="padding:1.5rem;border-bottom:1px solid var(--border);">
+            <h2 style="margin:0;font-size:1.3rem;letter-spacing:1px;">Confirm Removal</h2>
+        </div>
+        <div style="padding:1.5rem;">
+            <p style="color:var(--text-secondary);margin-bottom:1.5rem;">
+                Are you sure you want to remove <strong style="color:var(--text-primary);">{{ cartitem.product.name }}</strong> from your cart?
+            </p>
+            <form method="post" class="d-flex gap-3">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger flex-grow-1">
+                    <i class="fa-solid fa-trash me-2"></i>Remove
+                </button>
+                <a href="{% url 'cart_detail' %}" class="btn btn-dark flex-grow-1">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

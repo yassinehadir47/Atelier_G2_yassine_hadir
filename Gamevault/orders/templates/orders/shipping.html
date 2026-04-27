@@ -1,0 +1,48 @@
+{% extends 'base/base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Checkout — GameVault{% endblock %}
+{% block content %}
+<div class="container py-5">
+
+    <div class="mb-4">
+        <div class="section-label mb-1">Checkout</div>
+        <h1 style="font-size:2rem;letter-spacing:1px;">Shipping <span style="color:var(--accent);">Details</span></h1>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:2rem;">
+                <form action="" method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-primary mt-3">
+                        <i class="fa-solid fa-check me-2"></i>Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;overflow:hidden;position:sticky;top:100px;">
+                <div style="padding:1.25rem;border-bottom:1px solid var(--border);">
+                    <h3 style="margin:0;font-size:1.1rem;letter-spacing:1px;">Order Summary</h3>
+                </div>
+                <div style="padding:1.25rem;display:flex;flex-direction:column;gap:0.75rem;">
+                    <div class="d-flex justify-content-between" style="font-size:0.85rem;color:var(--text-secondary);">
+                        <span>Subtotal</span>
+                        <span style="color:var(--text-primary);">{{ cart.total }} MAD</span>
+                    </div>
+                    <div class="d-flex justify-content-between" style="font-size:0.85rem;color:var(--text-secondary);">
+                        <span>Shipping</span>
+                        <span style="color:#4ade80;font-weight:500;">FREE</span>
+                    </div>
+                    <div style="height:1px;background:var(--border);"></div>
+                    <div class="d-flex justify-content-between">
+                        <span style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.1rem;">Total</span>
+                        <span style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.3rem;color:var(--accent);">{{ cart.total }} MAD</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

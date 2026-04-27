@@ -1,0 +1,33 @@
+{% extends 'base/base.html' %}
+{% block title %}Login — GameVault{% endblock %}
+{% block content %}
+<div class="container py-5 d-flex justify-content-center align-items-center" style="min-height:80vh;">
+    <div style="width:100%;max-width:420px;">
+        <div style="text-align:center;margin-bottom:2rem;">
+            <div class="section-label mb-2">Welcome Back</div>
+            <h1 style="font-size:2rem;letter-spacing:2px;">Sign <span style="color:var(--accent);">In</span></h1>
+        </div>
+        <div style="background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:2rem;">
+            <form method="post">
+                {% csrf_token %}
+                {% for field in form %}
+                <div style="margin-bottom:1.2rem;">
+                    <label style="display:block;font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px;">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div style="color:#fca5a5;font-size:0.78rem;margin-top:4px;">{{ field.errors|join:", " }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary w-100 mt-2">
+                    Sign In <i class="fa-solid fa-arrow-right ms-2"></i>
+                </button>
+            </form>
+            <div style="text-align:center;margin-top:1.5rem;font-size:0.82rem;color:var(--text-secondary);">
+                Don't have an account?
+                <a href="{% url 'signup' %}" style="color:var(--accent);text-decoration:none;font-weight:500;"> Create one</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
